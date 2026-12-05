@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Interaktif Tesis: Waktu Respons Sistem Trip Overspeed Turbin Uap</title>
+<meta name="description" content="Simulasi interaktif tesis: putaran puncak, process safety time, waktu respons sistem trip overspeed yang diizinkan, dan Monte Carlo.">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f6f4; --text:#1a1a1a; --muted:#5f5e5a; --faint:#878787;
+  --border:#e2e1dc; --accent:#257de0; --warn:#b87900; --danger:#c62f2f; --ok:#16803a;
+  --grid:#e7e7e7;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161616; --panel:#202020; --text:#efefef; --muted:#b4b2a9; --faint:#8a8a8a;
+    --border:#333333; --accent:#4a9af0; --warn:#f2b23c; --danger:#ef6b6b; --ok:#4cc46a;
+    --grid:#303030;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:40px 0 8px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.identitas{font-size:14px;color:var(--muted);margin-bottom:20px}
+.identitas span{display:inline-block;margin-right:16px}
+.tautan{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tautan a{font-size:14px;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--text)}
+.tautan a:hover{background:var(--panel)}
+.catatan{font-size:13px;color:var(--faint)}
+.slider{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 72px;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.slider label{font-weight:600;font-size:15px}
+.slider small{grid-column:1 / -1;color:var(--muted);font-size:13px;margin-top:-2px}
+.slider output{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.contoh{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px;padding:6px 12px}
+button:hover{background:var(--panel)}
+button.utama{background:var(--accent);border-color:var(--accent);color:#fff}
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.kartu div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kartu .l{font-size:13px;color:var(--muted)}
+.kartu .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0}
+.legenda i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.legenda b{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.grafik{position:relative;width:100%;height:320px}
+details{background:var(--panel);border-radius:10px;padding:10px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.rumus{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--faint)}
+@media (max-width:560px){.slider{grid-template-columns:minmax(0,1fr) 64px}.slider input{grid-column:1 / -1;order:3}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Simulasi Interaktif Waktu Respons Sistem Trip Overspeed Turbin Uap</h1>
+<p style="color:var(--muted);margin-top:-4px">Pendukung tesis: Penetapan Performance Standard Kuantitatif Sistem Trip Overspeed Turbin Uap sebagai Safety Critical Element di PLTU</p>
+<div class="identitas">
+  <span><strong>Ulil Amrie ZA</strong> · NPM 2506564292</span>
+  <span>Tesis Magister</span>
+  <span>Pembimbing: Ir. Riezqa Andika, Ph.D.</span>
+  <span>Magister Teknik Kimia (Manajemen Keselamatan Proses), Universitas Indonesia</span>
+</div>
+<div class="tautan">
+  <a href="https://github.com/sambildzikir/tesis-overspeed-turbin">Repo GitHub dan penjelasan lengkap</a>
+  <a href="https://colab.research.google.com/github/sambildzikir/tesis-overspeed-turbin/blob/main/simulasi_tesis.ipynb">Buka notebook di Google Colab</a>
+</div>
+
+<p>Ketika generator tiba-tiba lepas dari jaringan (<em>load rejection</em>), uap masih masuk ke turbin sampai katup tertutup, sehingga putaran naik. Halaman ini menghitung <strong>putaran puncak</strong>, <strong>process safety time (PST)</strong>, dan <strong>waktu respons Td + Tv terlama yang masih diizinkan</strong> agar putaran tetap di bawah 120%. Monte Carlo dipakai untuk menghitung peluang melewati batas jika parameter tidak pasti.</p>
+<p class="catatan">Nilai awal slider memakai parameter unit studi kasus yang sudah dibulatkan (nama unit tidak disebut). Inersia H dan uap terperangkap τ masih estimasi literatur. Rumus dan sebaran di halaman ini sama dengan notebook Python di repo.</p>
+
+<h2>1. Atur parameter</h2>
+<div class="slider">
+  <label for="sk">Titik awal trip</label>
+  <select id="sk" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+    <option value="110" selected>Skenario 110: DEH dan OPC gagal, trip saat 110%</option>
+    <option value="t0">Skenario t0: trip seketika saat generator lepas</option>
+  </select><output></output>
+  <small>Skenario 110 lebih konservatif: rotor sudah naik ke 110% dengan uap penuh sebelum perintah trip keluar.</small>
+</div>
+
+<div class="slider">
+  <label for="L">Beban sebelum lepas</label><input type="range" id="L" min="0.2" max="1" step="0.05" value="1"><output id="Lo"></output>
+  <small>Berapa besar beban generator saat lepas. 100% = beban penuh (kasus terburuk).</small>
+</div>
+<div class="slider">
+  <label for="H">Inersia H</label><input type="range" id="H" min="2" max="6" step="0.1" value="3.5"><output id="Ho"></output>
+  <small>Seberapa "berat" rotor untuk dipercepat. Makin besar, makin lambat putaran naik. Literatur: 2,5–6 detik.</small>
+</div>
+<div class="slider">
+  <label for="Td">Waktu tunda Td</label><input type="range" id="Td" min="0.05" max="1" step="0.01" value="0.33"><output id="Tdo"></output>
+  <small>Dari perintah trip sampai katup mulai bergerak. Unit: sekitar 0,33 s (PLC 40 ms + relai + solenoid AST sampai oli terbuang, SOE ±250 ms + hidrolik).</small>
+</div>
+<div class="slider">
+  <label for="Tv">Waktu tutup Tv</label><input type="range" id="Tv" min="0.1" max="3" step="0.05" value="0.5"><output id="Tvo"></output>
+  <small>Dari katup mulai bergerak sampai tertutup penuh. Manual operasi turbin: 0,5 s.</small>
+</div>
+<div class="slider">
+  <label for="tau">Uap terperangkap τ</label><input type="range" id="tau" min="0.1" max="1" step="0.05" value="0.3"><output id="tauo"></output>
+  <small>Seberapa lama sisa uap di dalam turbin masih mendorong rotor setelah katup tertutup.</small>
+</div>
+
+<div class="contoh">
+  <button id="cSehat">Nilai unit (beban penuh)</button>
+  <button id="cMampu">Nilai unit (daya mampu 0,70)</button>
+  <button id="cLambat">Katup lambat (Tv 1,5 s)</button>
+</div>
+
+<h2>2. Hasil simulasi satu kejadian</h2>
+<div class="kartu">
+  <div><div class="l">Puncak putaran</div><div class="v" id="kRpm">-</div></div>
+  <div><div class="l">Persen nominal</div><div class="v" id="kPersen">-</div></div>
+  <div><div class="l">Status</div><div class="v" id="kStatus" style="font-size:17px">-</div></div>
+  <div><div class="l">PST (katup tidak menutup)</div><div class="v" id="kPst">-</div></div>
+  <div><div class="l">Td + Tv diizinkan</div><div class="v" id="kIzin">-</div></div>
+  <div><div class="l">Margin waktu respons</div><div class="v" id="kMargin">-</div></div>
+</div>
+<div class="legenda">
+  <span><i style="border-color:#257de0"></i>Putaran rotor</span>
+  <span><i style="border-color:#f2a600;border-top-style:dashed"></i>110% (kisaran setting trip)</span>
+  <span><i style="border-color:#dc3c3d;border-top-style:dashed"></i>120% (batas aman, API 612)</span>
+</div>
+<div class="grafik"><canvas id="g1" role="img" aria-label="Grafik putaran turbin terhadap waktu setelah lepas beban"></canvas></div>
+<p class="catatan">t = 0 adalah saat generator lepas. Td + Tv diizinkan dihitung dengan memperbesar Td dan Tv dengan faktor yang sama (proporsi tetap) sampai puncak tepat 120% (back-calculation). Margin negatif berarti sistem trip terlalu lambat. OPC tidak diperhitungkan (konservatif).</p>
+
+<h2>3. Monte Carlo: peluang melewati batas aman</h2>
+<p>Dalam kenyataan, nilai parameter tidak pasti. Monte Carlo mengambil nilai acak untuk setiap parameter, menghitung puncak putaran, mengulanginya 100.000 kali, lalu menghitung berapa persen hasilnya yang melewati batas.</p>
+
+<div class="slider">
+  <label for="p">Peluang katup lambat</label><input type="range" id="p" min="0" max="10" step="0.5" value="0"><output id="po"></output>
+  <small>Asumsi skenario: seberapa sering katup menutup lambat (1–5 detik), misalnya karena tersangkut atau masalah oli hidraulik. Titik awal trip dan beban mengikuti bagian 1.</small>
+</div>
+<details>
+  <summary>Sebaran nilai acak yang dipakai</summary>
+  <table>
+    <tr><th>Parameter</th><th>Sebaran</th></tr>
+    <tr><td>Beban</td><td>Tetap, sesuai slider</td></tr>
+    <tr><td>Waktu tunda Td</td><td>Slider − 0,25 s + segitiga(0,05; 0,25; 0,40) s dari rekaman SOE</td></tr>
+    <tr><td>Waktu tutup Tv (katup sehat)</td><td>Normal, rata-rata sesuai slider, simpangan baku 10% dari rata-rata</td></tr>
+    <tr><td>Waktu tutup Tv (katup lambat)</td><td>Uniform 1–5 detik, terjadi sesuai peluang katup lambat</td></tr>
+    <tr><td>Inersia H</td><td>Uniform 3,0–4,5 detik (rentang literatur, tidak mengikuti slider)</td></tr>
+    <tr><td>Uap terperangkap τ</td><td>Uniform 0,2–0,5 detik (tidak mengikuti slider)</td></tr>
+  </table>
+</details>
+<div class="contoh"><button id="jalankan" class="utama">Jalankan 100.000 simulasi</button></div>
+
+<div class="kartu">
+  <div><div class="l">Peluang puncak &gt; 110%</div><div class="v" id="m110">-</div></div>
+  <div><div class="l">Peluang puncak &gt; 120%</div><div class="v" id="m120">-</div></div>
+  <div><div class="l">Puncak rata-rata</div><div class="v" id="mRata">-</div></div>
+  <div><div class="l">Td + Tv diizinkan (persentil 5)</div><div class="v" id="mIzin">-</div></div>
+</div>
+<div class="legenda">
+  <span><b style="background:#257de0"></b>Katup sehat</span>
+  <span><b style="background:#e76624"></b>Katup lambat</span>
+</div>
+<div class="grafik"><canvas id="g2" role="img" aria-label="Histogram puncak putaran dari simulasi Monte Carlo"></canvas></div>
+<p class="catatan">Sumbu tegak memakai skala logaritmik supaya kejadian jarang di sebelah kanan tetap terlihat. Nilai di atas 150% digabung di batang terakhir. Persentil 5 waktu respons yang diizinkan berarti 95% kombinasi parameter mengizinkan waktu yang lebih panjang (nilai konservatif). Karena bilangan acaknya berbeda, hasil di halaman ini bisa sedikit berbeda dari notebook Python.</p>
+
+<h2>4. Rumus yang dipakai</h2>
+<details open>
+  <summary>Tiga persamaan model dan rumus cepatnya</summary>
+  <p>Semua besaran dalam per unit: putaran 1 = 3.000 rpm, daya 1 = daya nominal.</p>
+  <div class="rumus">1. Katup       : terbuka penuh selama Td, lalu menutup lurus selama Tv
+2. Daya uap    : τ · dPm/dt = L · bukaan_katup(t) − Pm
+3. Gerak rotor : 2H · ω · dω/dt = Pm        (daya listrik = 0 setelah generator lepas)
+
+Metode energi (setara ASME PTC 20.2):
+   E_pra = 0 (skenario t0)   atau   H · (1,1² − 1) = 0,21 H (skenario 110)
+   ω_puncak = √(1 + (E_pra + L · (Td + Tv/2 + τ)) / H)
+   PST = H · (1,2² − 1) / L
+   k = (H · (1,2² − 1)/L − E_pra/L − τ) / (Td + Tv/2)
+   (Td + Tv) diizinkan = k · (Td + Tv)</div>
+  <p>Rumus cepat menunjukkan bahwa <strong>waktu tunda Td dihitung penuh, sedangkan waktu tutup Tv hanya setengah</strong>. Rugi-rugi gesekan diabaikan, sehingga hasilnya sedikit lebih tinggi dari kenyataan (sisi aman).</p>
+</details>
+
+<footer>
+  Simulasi ini mendukung proposal tesis dan belum divalidasi terhadap rekaman trip unit. H dan τ masih estimasi literatur. Penjelasan lengkap, sumber parameter, dan keterbatasan ada di <a href="https://github.com/sambildzikir/tesis-overspeed-turbin">README repo</a>. Disusun dengan bantuan asisten AI (Claude, Anthropic). Versi v1, Desember 2026.
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const RPM = 3000;
+const css = getComputedStyle(document.documentElement);
+const tinta = css.getPropertyValue('--muted').trim();
+const garis = css.getPropertyValue('--grid').trim();
+const fmt = (x, d) => x.toLocaleString('id-ID', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+function bukaan(t, Td, Tv) { return t < Td ? 1 : Math.max(0, 1 - (t - Td) / Tv); }
+
+const ePra = (H, sk) => sk === '110' ? H * (1.1 * 1.1 - 1) : 0;
+function puncakRumus(L, H, Td, Tv, tau, sk) { return Math.sqrt(1 + (ePra(H, sk) + L * (Td + Tv / 2 + tau)) / H); }
+function ruang(L, H, tau, sk) { return (H * (1.2 * 1.2 - 1) - ePra(H, sk)) / L - tau; }
+function izin(L, H, Td, Tv, tau, sk) { return Math.max(0, ruang(L, H, tau, sk) / (Td + Tv / 2)) * (Td + Tv); }
+const pst = (L, H) => H * (1.2 * 1.2 - 1) / L;
+
+
+function simulasi(L, H, Td, Tv, tau, tAkhir, sk) {
+  const dt = 0.002;
+  let w = 1, Pm = L, t = 0, tTrip = sk === 't0' ? 0 : null;
+  const T = [], W = [];
+  const buka = t => tTrip === null ? 1 : bukaan(t - tTrip, Td, Tv);
+  const f = (t, w, Pm) => [Pm / (2 * H * w), (L * buka(t) - Pm) / tau];
+  let k = 0;
+  while (t <= tAkhir + 1e-9) {
+    if (tTrip === null && w >= 1.1) tTrip = t;
+    if (k % 10 === 0) { T.push(t); W.push(w * RPM); }
+    const a = f(t, w, Pm);
+    const b = f(t + dt / 2, w + dt / 2 * a[0], Pm + dt / 2 * a[1]);
+    const c = f(t + dt / 2, w + dt / 2 * b[0], Pm + dt / 2 * b[1]);
+    const d = f(t + dt, w + dt * c[0], Pm + dt * c[1]);
+    w += dt / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]);
+    Pm += dt / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1]);
+    t += dt; k++;
+  }
+  return {T, W};
+}
+
+const P = () => ({L: +$('L').value, H: +$('H').value, Td: +$('Td').value, Tv: +$('Tv').value, tau: +$('tau').value, sk: $('sk').value});
+
+const g1 = new Chart($('g1'), {
+  type: 'line',
+  data: {datasets: [
+    {data: [], borderColor: '#257de0', borderWidth: 2.5, pointRadius: 0},
+    {data: [], borderColor: '#f2a600', borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0},
+    {data: [], borderColor: '#dc3c3d', borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0}]},
+  options: {responsive: true, maintainAspectRatio: false, animation: false, parsing: false,
+    plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => fmt(c.parsed.y, 0) + ' rpm', title: c => 't = ' + fmt(c[0].parsed.x, 2) + ' s'}}},
+    interaction: {mode: 'index', intersect: false},
+    scales: {
+      x: {type: 'linear', min: 0, title: {display: true, text: 'Waktu sejak generator lepas (detik)', color: tinta}, ticks: {color: tinta, callback: v => fmt(v, Number.isInteger(v) ? 0 : 1)}, grid: {display: false}},
+      y: {title: {display: true, text: 'Putaran (rpm)', color: tinta}, ticks: {color: tinta, callback: v => fmt(v, 0)}, grid: {color: garis}, suggestedMin: 2950, suggestedMax: 3700}}}
+});
+
+function perbarui() {
+  const p = P();
+  $('Lo').textContent = fmt(p.L * 100, 0) + '%';
+  $('Ho').textContent = fmt(p.H, 1) + ' s';
+  $('Tdo').textContent = fmt(p.Td, 2) + ' s';
+  $('Tvo').textContent = fmt(p.Tv, 2) + ' s';
+  $('tauo').textContent = fmt(p.tau, 2) + ' s';
+  const tPra = p.sk === 't0' ? 0 : p.H * (1.1 * 1.1 - 1) / p.L;
+  const tAkhir = Math.max(4, tPra + p.Td + p.Tv + 8 * p.tau);
+  const r = simulasi(p.L, p.H, p.Td, p.Tv, p.tau, tAkhir, p.sk);
+  g1.data.datasets[0].data = r.T.map((t, i) => ({x: t, y: r.W[i]}));
+  g1.data.datasets[1].data = [{x: 0, y: 3300}, {x: tAkhir, y: 3300}];
+  g1.data.datasets[2].data = [{x: 0, y: 3600}, {x: tAkhir, y: 3600}];
+  g1.options.scales.x.max = tAkhir;
+  g1.update();
+  const pk = puncakRumus(p.L, p.H, p.Td, p.Tv, p.tau, p.sk) * 100;
+  $('kRpm').textContent = fmt(pk / 100 * RPM, 0) + ' rpm';
+  $('kPersen').textContent = fmt(pk, 1) + '%';
+  const st = $('kStatus');
+  if (pk < 110) { st.textContent = 'Di bawah setting trip'; st.style.color = 'var(--ok)'; }
+  else if (pk < 120) { st.textContent = 'Lewat setting trip, di bawah batas aman'; st.style.color = 'var(--warn)'; }
+  else { st.textContent = 'Melewati batas aman 120%'; st.style.color = 'var(--danger)'; }
+  $('kPst').textContent = fmt(pst(p.L, p.H), 2) + ' s';
+  const iz = izin(p.L, p.H, p.Td, p.Tv, p.tau, p.sk), mg = iz - p.Td - p.Tv;
+  $('kIzin').textContent = iz > 0 ? fmt(iz, 2) + ' s' : 'tidak mungkin';
+  const km = $('kMargin'); km.textContent = (mg >= 0 ? '+' : '') + fmt(mg, 2) + ' s';
+  km.style.color = mg >= 0 ? 'var(--ok)' : 'var(--danger)';
+}
+['L', 'H', 'Td', 'Tv', 'tau', 'sk'].forEach(id => $(id).addEventListener('input', perbarui));
+
+function atur(nilai) { for (const k in nilai) $(k).value = nilai[k]; perbarui(); }
+const DASAR = {L: 1, H: 3.5, Td: 0.33, Tv: 0.5, tau: 0.3};
+$('cSehat').onclick = () => atur(DASAR);
+$('cMampu').onclick = () => atur({...DASAR, L: 0.7});
+$('cLambat').onclick = () => atur({...DASAR, Tv: 1.5});
+
+function normal() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const uniform = (a, b) => a + (b - a) * Math.random();
+function segitiga(a, c, b) { const u = Math.random(), F = (c - a) / (b - a); return u < F ? a + Math.sqrt(u * (b - a) * (c - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - c)); }
+
+const BIN = []; for (let b = 100; b <= 150; b++) BIN.push(b);
+const g2 = new Chart($('g2'), {
+  type: 'bar',
+  data: {labels: BIN.map(b => b + '%'), datasets: [
+    {label: 'Katup sehat', data: BIN.map(() => 0), backgroundColor: '#257de0', stack: 's', barPercentage: 1, categoryPercentage: 0.92},
+    {label: 'Katup lambat', data: BIN.map(() => 0), backgroundColor: '#e76624', stack: 's', barPercentage: 1, categoryPercentage: 0.92}]},
+  options: {responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: {legend: {display: false}},
+    scales: {
+      x: {stacked: true, title: {display: true, text: 'Puncak putaran (% nominal)', color: tinta}, ticks: {color: tinta, maxTicksLimit: 11}, grid: {display: false}},
+      y: {stacked: true, type: 'logarithmic', min: 0.5, title: {display: true, text: 'Jumlah simulasi (skala log)', color: tinta}, ticks: {color: tinta, callback: v => [1, 10, 100, 1000, 10000, 100000].includes(v) ? fmt(v, 0) : ''}, grid: {color: garis}}}}
+});
+
+$('p').addEventListener('input', () => { $('po').textContent = fmt(+$('p').value, 1) + '%'; });
+$('po').textContent = fmt(0, 1) + '%';
+
+function monteCarlo() {
+  const p = P(), pLambat = +$('p').value / 100, N = 100000;
+  const sehat = BIN.map(() => 0), lambat = BIN.map(() => 0);
+  let n110 = 0, n120 = 0, jumlah = 0; const IZ = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const H = uniform(3.0, 4.5), tau = uniform(0.2, 0.5);
+    const Td = Math.max(0.02, p.Td - 0.25 + segitiga(0.05, 0.25, 0.40));
+    let Tv = Math.max(0.05, p.Tv * (1 + 0.1 * normal()));
+    const isLambat = Math.random() < pLambat;
+    if (isLambat) Tv = uniform(1.0, 5.0);
+    const pk = puncakRumus(p.L, H, Td, Tv, tau, p.sk) * 100;
+    IZ[i] = izin(p.L, H, Td, Tv, tau, p.sk);
+    jumlah += pk; if (pk > 110) n110++; if (pk > 120) n120++;
+    const idx = Math.min(BIN.length - 1, Math.max(0, Math.floor(pk) - 100));
+    (isLambat ? lambat : sehat)[idx]++;
+  }
+  g2.data.datasets[0].data = sehat.map(v => v || null);
+  g2.data.datasets[1].data = lambat.map(v => v || null);
+  g2.update();
+  $('m110').textContent = fmt(n110 / N * 100, 2) + '%';
+  $('m120').textContent = fmt(n120 / N * 100, 2) + '%';
+  $('mRata').textContent = fmt(jumlah / N, 1) + '%';
+  IZ.sort(); $('mIzin').textContent = fmt(IZ[Math.floor(0.05 * N)], 2) + ' s';
+}
+$('jalankan').onclick = monteCarlo;
+
+perbarui();
+monteCarlo();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Data mentah unit (ekspor SOE, historian, manual OEM, laporan internal) TIDAK di-upload
+data/raw/*
+!data/raw/.gitkeep
+*.pdf
+*.xlsx
+*.xls
+*.docx
+
+# Python dan Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Sistem operasi
+.DS_Store
+Thumbs.db

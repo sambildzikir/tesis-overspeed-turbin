@@ -1,0 +1,15 @@
+simbol,parameter,nilai,satuan,status,sumber
+L_mampu,Beban skenario daya mampu saat ini (sekitar 70% daya terpasang),0.70,pu,Data operasi unit,-
+L_penuh,Beban skenario daya terpasang,1.00,pu,Asumsi kasus terburuk,-
+n_nom,Putaran nominal,3000,rpm,Manual operasi turbin unit,-
+trip_el,Setting trip overspeed elektrik (2oo3),110,% nominal,Manual operasi turbin unit,-
+trip_mek,Setting trip overspeed mekanis,110-112,% nominal,Manual pemeliharaan turbin unit,-
+opc,Setting OPC (tidak diperhitungkan di model; konservatif),103,% nominal,Manual operasi turbin unit,-
+t_plc,Siklus baca PLC ETS,0.040,s,Konfirmasi tim instrumen unit,-
+t_relai,Relai output ETS sampai solenoid AST mendapat perintah,0.010,s,Asumsi (diminta ke unit),-
+t_ast_oli,Output solenoid AST sampai oli trip terbuang (median),0.25,s,Rekaman SOE unit (dibulatkan ke resolusi 50 ms),Sebaran 0.05-0.40 s
+t_hidrolik,Oli trip terbuang sampai katup mulai bergerak,0.030,s,Asumsi (diminta ke unit),-
+Tv,Waktu tutup aktuator MSV/GV,0.50,s,Manual operasi turbin unit,-
+H,Konstanta inersia rotor turbin-generator,,s,Diminta (sementara estimasi 3.0-4.5),GD2 atau momen inersia dari pabrikan
+tau,Konstanta uap terperangkap,,s,Estimasi (0.2-0.5),Literatur; dibatasi kondisi check valve ekstraksi
+batas_oem,Batas putaran maksimum dari pabrikan,,% nominal,Diminta (sementara 120% API 612),Pabrikan
