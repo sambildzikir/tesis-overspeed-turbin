@@ -9,7 +9,7 @@
 | **Program** | Magister Teknik Kimia, Peminatan Manajemen Keselamatan Proses, Universitas Indonesia |
 | **Pembimbing** | Ir. Riezqa Andika, Ph.D. |
 | **Tahap** | Proposal tesis (Bab 1–3) |
-| **Versi** | v2 (7 Desember 2026) |
+| **Versi** | v3 (10 Desember 2026) |
 
 ### Mulai di sini
 
@@ -133,8 +133,8 @@ Rincian dan status tiap nilai ada di [`data/parameter_unit_template.csv`](data/p
 | L | 0,70 dan 1,00 pu | Data operasi / asumsi | Daya mampu saat ini (sekitar 70%) dan daya terpasang |
 | Td | 0,33 s | Sebagian dari data unit | Jumlah elemen (Bagian 4) |
 | Tv | 0,50 s | Data unit | Manual operasi turbin |
-| H | 3,5 s (rentang 3,0–4,5) | **Estimasi, diminta ke unit** | Kundur (1994); ERCOT (2018) |
-| τ | 0,30 s (rentang 0,2–0,5) | **Estimasi** | Kundur (1994); IEEEG1 |
+| H | 3,5 s (rentang 3,0–4,5) | **Estimasi, diminta ke unit** | Di dalam rentang Kundur (1994, hlm. 134) 2,5–6,0 s; ERCOT (2018) |
+| τ | 0,30 s (rentang 0,2–0,5) | **Estimasi** | Gabungan T_CH 0,2–0,3 s dan T_CO ±0,5 s (Kundur, 1994, hlm. 425) |
 | Setting trip | 110% | Data unit | Manual operasi turbin |
 | Batas aman | 120% | Standar | API 612 (sementara, sampai batas pabrikan tersedia) |
 
@@ -286,11 +286,11 @@ Sesuai arahan pembimbing, nama unit tidak disebut dan data rahasia hanya ditampi
 
 ## 11. Referensi
 
-1. ASME PTC 20.2-1965 (R1986). *Overspeed Trip Systems for Steam Turbine-Generator Units*. New York: ASME.
+1. ASME PTC 20.2-1965 (R1986). *Overspeed Trip Systems for Steam Turbine-Generator Units*. New York: ASME. Berstatus historis sejak 10 Maret 2003 (tidak lagi disetujui ASME, tetap tersedia sebagai acuan); dipakai karena belum ada standar pengganti untuk metode energinya.
 2. API Standard 612. *Steam Turbines – Special-purpose Applications*.
 3. API Standard 670. *Machinery Protection Systems*.
 4. IEC 61511-1. *Functional Safety: Safety Instrumented Systems for the Process Industry Sector*.
-5. Kundur, P. (1994). *Power System Stability and Control*. New York: McGraw-Hill.
+5. Kundur, P. (1994). *Power System Stability and Control*. New York: McGraw-Hill. Dipakai: hlm. 47 (n = 120f/p), 128–134 (swing equation, T_M = 2H, H tipikal 2,5–6,0 s), 425–427 (T_CH 0,2–0,3 s, T_CO ±0,5 s).
 6. Taylor, S. L., & Smith, S. S. (2009). Turbine Overspeed Systems and Required Response Times. *Proceedings of the 38th Turbomachinery Symposium*, Texas A&M University.
 7. Piras, F., Bucciarelli, F., Checcacci, D., & Ingrasciotta, F. (2021). Steam turbine overspeed scenarios: Comparison between API energy method and dynamic simulation. *Proceedings of the ASME Turbo Expo*.
 8. Varga, T., & Abonyi, J. (2010). Novel method for the determination of process safety time. *Chemical and Biochemical Engineering Quarterly*, 24(3), 283–293.
@@ -312,5 +312,6 @@ Kode, notebook, halaman simulasi interaktif, dan README di repo ini disusun deng
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| v3 | 10 Desember 2026 | Status ASME PTC 20.2 (historis sejak 2003) dan nomor halaman Kundur untuk H dan τ ditambahkan di README |
 | v2 | 7 Desember 2026 | Repo dibuat publik: nama unit dan rujukan manual OEM dihapus, nilai SOE dibulatkan ke resolusi 50 ms, GitHub Pages diaktifkan |
 | v1 | 5 Desember 2026 | Struktur awal repo tesis: model dua skenario titik awal trip, PST, back-calculation waktu respons, pembagian per elemen, Monte Carlo dengan sebaran SOE, sensitivitas, analisis SOE, simulasi interaktif |
