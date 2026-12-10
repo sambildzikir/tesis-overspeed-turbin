@@ -314,7 +314,7 @@ Kode, notebook, halaman simulasi interaktif, dan README di repo ini disusun deng
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| v3 | 10 Desember 2026 | Status ASME PTC 20.2 (historis sejak 2003) dan nomor halaman Kundur untuk H dan τ ditambahkan di README |
 | v4 | 10 Desember 2026 | Sumber parameter diperbarui: T_CH Kundur dikoreksi ke 0,2–0,3 s; Xie dkk. (2026) untuk H dan τ; Winarno (2021) untuk setelan trip 110%. Referensi Xie dan Winarno ditambah, Piras diberi tanda [Abstrak]. Pemetaan disesuaikan ke draf v17 |
+| v3 | 10 Desember 2026 | Status ASME PTC 20.2 (historis sejak 2003) dan nomor halaman Kundur untuk H dan τ ditambahkan di README |
 | v2 | 7 Desember 2026 | Repo dibuat publik: nama unit dan rujukan manual OEM dihapus, nilai SOE dibulatkan ke resolusi 50 ms, GitHub Pages diaktifkan |
 | v1 | 5 Desember 2026 | Struktur awal repo tesis: model dua skenario titik awal trip, PST, back-calculation waktu respons, pembagian per elemen, Monte Carlo dengan sebaran SOE, sensitivitas, analisis SOE, simulasi interaktif |
