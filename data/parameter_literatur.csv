@@ -1,7 +1,7 @@
 simbol,parameter,nilai_dasar,satuan,rentang_monte_carlo,jenis,sumber
-H,Konstanta inersia turbin-generator,3.5,s,Uniform 3.0-4.5,Literatur,"Kundur (1994): 2,5-6 s untuk unit termal 2 kutub; ERCOT (2018): 2,9-4,5 s untuk PLTU batu bara"
-tau,Konstanta waktu uap terperangkap (steam chest dan saluran),0.30,s,Uniform 0.2-0.5,Literatur,"Kundur (1994): T_CH 0,2-0,5 s; IEEEG1 tipikal 0,3 s"
-Td_elektronik,Bagian elektronik waktu tunda (sensor dan logika),0.04,s,-,Literatur,"API 670: deteksi dan logika <= 40 ms; Emerson dan Woodward: 35-50 ms"
+H,Konstanta inersia turbin-generator,3.5,s,Uniform 3.0-4.5,Literatur,"Kundur (1994, hlm. 134): 2,5-6 s untuk unit termal 2 kutub; ERCOT (2018): 2,9-4,5 s untuk PLTU batu bara; Xie dkk. (2026, hlm. 382): T_M 5-9 s untuk unit 350-660 MW (setara H 2,5-4,5 s)"
+tau,Konstanta waktu uap terperangkap (steam chest dan saluran),0.30,s,Uniform 0.2-0.5,Literatur,"Kundur (1994, hlm. 425): T_CH 0,2-0,3 s dan T_CO sekitar 0,5 s; Xie dkk. (2026, hlm. 380): T_CH teridentifikasi 0,21-0,24 s; IEEEG1 tipikal 0,3 s"
+Td_elektronik,Bagian elektronik waktu tunda (sensor dan logika),0.04,s,-,Literatur,API 670: deteksi dan logika <= 40 ms; Emerson dan Woodward: 35-50 ms
 Tv_DLT711,Batas waktu tutup MSV (unit 200-600 MW),0.30,s,-,Standar,"DL/T 711-2019: MSV < 300 ms, GV < 400 ms (dari sumber sekunder, cek naskah asli)"
-batas_aman,Batas putaran aman saat load rejection,120,% nominal,-,Standar,"API 612 dikutip Taylor & Smith (2009)"
-setting_trip,Setting trip overspeed elektrik,110,% nominal,-,Standar dan manual,"Manual operasi turbin unit studi kasus; NRC SER South Texas Project (111%)"
+batas_aman,Batas putaran aman saat load rejection,120,% nominal,-,Standar,API 612 dikutip Taylor & Smith (2009)
+setting_trip,Setting trip overspeed elektrik,110,% nominal,-,Standar dan manual,Manual operasi turbin unit studi kasus; Winarno (2021): trip elektrik >3300 rpm (110%) dan OPC 103% di PLTU Bolok; NRC SER South Texas Project (111%)

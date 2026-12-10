@@ -9,7 +9,7 @@
 | **Program** | Magister Teknik Kimia, Peminatan Manajemen Keselamatan Proses, Universitas Indonesia |
 | **Pembimbing** | Ir. Riezqa Andika, Ph.D. |
 | **Tahap** | Proposal tesis (Bab 1–3) |
-| **Versi** | v3 (10 Desember 2026) |
+| **Versi** | v4 (10 Desember 2026) |
 
 ### Mulai di sini
 
@@ -292,13 +292,15 @@ Sesuai arahan pembimbing, nama unit tidak disebut dan data rahasia hanya ditampi
 4. IEC 61511-1. *Functional Safety: Safety Instrumented Systems for the Process Industry Sector*.
 5. Kundur, P. (1994). *Power System Stability and Control*. New York: McGraw-Hill. Dipakai: hlm. 47 (n = 120f/p), 128–134 (swing equation, T_M = 2H, H tipikal 2,5–6,0 s), 425–427 (T_CH 0,2–0,3 s, T_CO ±0,5 s).
 6. Taylor, S. L., & Smith, S. S. (2009). Turbine Overspeed Systems and Required Response Times. *Proceedings of the 38th Turbomachinery Symposium*, Texas A&M University.
-7. Piras, F., Bucciarelli, F., Checcacci, D., & Ingrasciotta, F. (2021). Steam turbine overspeed scenarios: Comparison between API energy method and dynamic simulation. *Proceedings of the ASME Turbo Expo*.
+7. Piras, F., Bucciarelli, F., Checcacci, D., & Ingrasciotta, F. (2021). Steam turbine overspeed scenarios: Comparison between API energy method and dynamic simulation. *Proceedings of the ASME Turbo Expo*. https://doi.org/10.1115/GT2021-59257 [Abstrak]
 8. Varga, T., & Abonyi, J. (2010). Novel method for the determination of process safety time. *Chemical and Biochemical Engineering Quarterly*, 24(3), 283–293.
 9. Febriardy dkk. (2025). Identification Safety Critical Elements and Establish Performance Standards to Control Major Accident Hazard at The Geothermal Power Plant PT. XYZ.
 10. ERCOT (2018). *Inertia: Basic Concepts and Impacts on the ERCOT Grid*.
-11. Amrie ZA, U. (2026). *Simulasi overspeed turbin uap saat load rejection dengan metode Monte Carlo*. https://github.com/sambildzikir/simulasi-overspeed-turbin
+11. Xie, C., Zhu, L., & Liu, S. (2026). Research and application of load rejection simulation model for steam turbine of coal fired power generation unit. *2026 5th International Conference on Smart Grid and Energy Systems (SGES)*, 379–383. https://doi.org/10.1109/SGES70879.2026.11662885. Dipakai: rentang T_M dan T_CH sebagai pembanding parameter.
+12. Winarno, D. B. K. (2021). Technical study of turbine damage for steam power plant. *2021 IEEE Region 10 Symposium (TENSYMP)*. https://doi.org/10.1109/TENSYMP52854.2021.9550925. Dipakai: setelan trip elektrik 110% dan OPC 103% sebagai acuan publik.
+13. Amrie ZA, U. (2026). *Simulasi overspeed turbin uap saat load rejection dengan metode Monte Carlo*. https://github.com/sambildzikir/simulasi-overspeed-turbin
 
-Daftar lengkap ada di proposal tesis.
+Daftar lengkap ada di proposal tesis. Entri bertanda [Abstrak] dirujuk dari abstraknya karena naskah lengkap tidak dapat diakses.
 
 ---
 
@@ -313,5 +315,6 @@ Kode, notebook, halaman simulasi interaktif, dan README di repo ini disusun deng
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | v3 | 10 Desember 2026 | Status ASME PTC 20.2 (historis sejak 2003) dan nomor halaman Kundur untuk H dan τ ditambahkan di README |
+| v4 | 10 Desember 2026 | Sumber parameter diperbarui: T_CH Kundur dikoreksi ke 0,2–0,3 s; Xie dkk. (2026) untuk H dan τ; Winarno (2021) untuk setelan trip 110%. Referensi Xie dan Winarno ditambah, Piras diberi tanda [Abstrak]. Pemetaan disesuaikan ke draf v17 |
 | v2 | 7 Desember 2026 | Repo dibuat publik: nama unit dan rujukan manual OEM dihapus, nilai SOE dibulatkan ke resolusi 50 ms, GitHub Pages diaktifkan |
 | v1 | 5 Desember 2026 | Struktur awal repo tesis: model dua skenario titik awal trip, PST, back-calculation waktu respons, pembagian per elemen, Monte Carlo dengan sebaran SOE, sensitivitas, analisis SOE, simulasi interaktif |
